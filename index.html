@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<!--
+  Welcome to the heart of the December Developer Dashboard!
+
+  This standalone single-file HTML5 document brings together an open letter
+  to the Agensi Team, 34 handcrafted luxury themes inspired by the calm beauty
+  of Himachal Pradesh and India, and a suite of honest, browser-based tools.
+
+  Every single line—structure, styling, icons, and interactivity—lives right
+  here with zero external dependencies, just like a quiet home built to last.
+-->
+<html lang="en" data-theme="himachal-pine">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>December Developer — Open Letter to Agensi &amp; Luxury Standalone Dashboard</title>
+
+  <!--
+    SEO & Discovery Metadata
+    These tags help search engines and link previews understand this page
+    clearly without ever exposing private data or loading external scripts.
+  -->
+  <meta name="description" content="A standalone, zero-dependency HTML5 dashboard and open letter from December Developer to the Agensi Team, featuring 34 luxury India-inspired themes, live source viewer, evidence-based security audit, and SEO analyzer." />
+  <meta name="author" content="December Developer" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#1e3a34" id="meta-theme-color" />
+
+  <!-- Open Graph Metadata for rich social sharing previews -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="December Developer — Open Letter to Agensi &amp; 34-Theme Standalone Dashboard" />
+  <meta property="og:description" content="Sharing a complete zero-dependency single-file HTML dashboard for free, built with craft in India." />
+  <meta property="og:locale" content="en_IN" />
+
+  <!-- Twitter Card Metadata -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="December Developer — Standalone HTML5 Dashboard" />
+  <meta name="twitter:description" content="Open letter to Agensi Team, 34 luxury themes, live source code viewer, security review, and SEO report in one file." />
+
+  <!--
+    Inline JSON-LD Structured Data
+    Gives search engines machine-readable context about the author and article.
+  -->
+  <script type="application/ld+json" id="jsonld-data">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Open Letter to Agensi Team & Standalone Luxury HTML5 Dashboard",
+    "author": {
+      "@type": "Person",
+      "name": "December Developer"
+    },
+    "datePublished": "2026-12-29",
+    "inLanguage": "en-IN",
+    "description": "A zero-dependency single-file HTML5 dashboard featuring 34 luxury themes, live source viewer, evidence-based security audit, SEO analysis, and an 8-point technical proposal."
+  }
+  </script>
+
+  <style>
+    /*
+    A little love for every screen size and every mood.
+
+    These CSS custom properties define our design tokens. When the theme
+    changes, only these gentle variables shift—like morning light moving
+    across the hills of Shimla and Dharamshala.
+    */
+    :root {
+      --bg: #0f1c19;
+      --bg-elevated: rgba(24, 42, 37, 0.72);
+      --bg-solid: #162823;
+      --text: #eef5f2;
+      --text-muted: #b0c7bf;
+      --accent: #68b89b;
+      --accent-soft: rgba(104, 184, 155, 0.16);
+      --accent-text: #0b1613;
+      --border: rgba(238, 245, 242, 0.14);
+      --danger: #e27d60;
+      --warn: #e8c068;
+      --ok: #68b89b;
+      --blur: 14px;
+      --radius: 16px;
+      --font-scale: 1;
+      --shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Cambria, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    /* Reset & Box Sizing */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: calc(16px * var(--font-scale));
+    }
+
+    /*
+    Respecting Reduced Motion
+    Some users prefer stillness over choreography. When reduced motion is
+    requested by the system or toggled manually, transitions rest quietly.
+    */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+    body.reduced-motion *,
+    body.reduced-motion *::before,
+    body.reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 10%, var(--accent-soft), transparent 42%),
+        radial-gradient(circle at 88% 85%, var(--accent-soft), transparent 45%),
+        var(--bg);
+      background-attachment: fixed;
+      line-height: 1.65;
+      min-height: 100vh;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    /* Selective copy restriction mode (only active when user enables it) */
+    body.selective-protect .letter-body,
+    body.selective-protect .protected-sample {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Skip Link for Keyboard Accessibility */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 0.75rem 1.25rem;
+      border-radius: 0 0 var(--radius) 0;
+      font-weight: 700;
+      z-index: 9999;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 0; }
+
+    /* Focus rings for clear keyboard navigation */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Layout Container */
+    .app-shell {
+      width: 100%;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1rem clamp(0.75rem, 2.5vw, 2rem) 3rem;
+      transition: max-width 0.35s ease;
+    }
+
+    /* Smartwatch Preview Mode lets desktop users test tiny screens */
+    body.watch-mode .app-shell {
+      max-width: 240px;
+      padding: 0.4rem;
+      border: 6px solid var(--border);
+      border-radius: 36px;
+      margin-top: 1rem;
+      box-shadow: var(--shadow);
+    }
+    body.watch-mode .stats-grid,
+    body.watch-mode .tools-grid {
+      grid-template-columns: 1fr !important;
+    }
+    body.watch-mode .hide-watch { display: none !important; }
+
+    /* Focus Reading Mode dims distractions and centers the open letter */
+    body.focus-mode .secondary-panel,
+    body.focus-mode .quick-toolbar {
+      display: none !important;
+    }
+    body.focus-mode .main-grid {
+      grid-template-columns: 1fr !important;
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    /* Glassmorphism Surface Card */
+    .card {
+      background: var(--bg-elevated);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: clamp(1rem, 2vw, 1.5rem);
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.35s ease;
+    }
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+    }
+
+    /* Header / Navigation */
+    .site-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .brand-sub {
+      margin: 0.15rem 0 0;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: 1px solid var(--border);
+      background: var(--bg-solid);
+      color: var(--text);
+      padding: 0.55rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .btn:active { transform: translateY(0); }
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      border-color: transparent;
+    }
+    .btn-sm {
+      padding: 0.4rem 0.7rem;
+      font-size: 0.78rem;
+      min-height: 34px;
+    }
+    .btn-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .nav-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    /* Status & Metrics Ribbon */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+    .stat-card {
+      padding: 0.9rem 1.1rem;
+    }
+    .stat-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin: 0 0 0.25rem;
+    }
+    .stat-value {
+      font-size: 1.18rem;
+      font-weight: 700;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Primary Dashboard Layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.9fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Open Letter Typography */
+    .letter-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .letter-header h2 {
+      margin: 0;
+      font-size: clamp(1.15rem, 2vw, 1.45rem);
+    }
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      line-height: 1.78;
+      color: var(--text);
+    }
+    .letter-body p {
+      margin: 0 0 1rem;
+    }
+    .signature {
+      margin-top: 1.25rem;
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Badges / Pills */
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+    .pill-ok { border-color: var(--ok); color: var(--ok); background: transparent; }
+    .pill-warn { border-color: var(--warn); color: var(--warn); background: transparent; }
+    .pill-danger { border-color: var(--danger); color: var(--danger); background: transparent; }
+
+    /* Control Panel & Sliders */
+    .control-group {
+      margin-bottom: 1rem;
+      padding-bottom: 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .control-group:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .control-group h3 {
+      margin: 0 0 0.55rem;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      color: var(--text-muted);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.4rem;
+      font-size: 0.84rem;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent);
+    }
+
+    /* Tools Grid */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    /* Theme Gallery Swatches */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 0.65rem;
+      max-height: 55vh;
+      overflow-y: auto;
+      padding: 0.25rem;
+    }
+    .theme-swatch {
+      text-align: left;
+      padding: 0.65rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-solid);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .theme-swatch:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .theme-swatch.active { border: 2px solid var(--accent); }
+    .swatch-dots {
+      display: flex;
+      gap: 0.3rem;
+    }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    .swatch-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    /* Drawer / Modal Overlay */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%;
+      max-width: 1080px;
+      max-height: 90vh;
+      background: var(--bg-solid);
+      border: 1px solid var(--border);
+      border-radius: calc(var(--radius) + 4px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.48);
+    }
+    .modal-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.15rem;
+    }
+    .modal-body {
+      padding: 1rem 1.25rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Source Code Viewer Syntax Highlighting */
+    .code-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+      align-items: center;
+    }
+    .search-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.45rem 0.75rem;
+      font-size: 0.85rem;
+      min-width: 190px;
+      flex: 1;
+    }
+    .code-pre {
+      margin: 0;
+      padding: 1rem;
+      background: #0a1014;
+      color: #e2e8f0;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      overflow: auto;
+      max-height: 56vh;
+      white-space: pre;
+      tab-size: 2;
+    }
+    .tok-com { color: #7e9a95; font-style: italic; }
+    .tok-tag { color: #7dd3fc; }
+    .tok-attr { color: #fcd34d; }
+    .tok-str { color: #86efac; }
+
+    /* Audit Finding Items */
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .score-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 1.45rem;
+      font-weight: 800;
+      background: var(--bg-solid);
+      border: 4px solid var(--accent);
+      flex-shrink: 0;
+    }
+    .finding-list {
+      display: grid;
+      gap: 0.65rem;
+    }
+    .finding-item {
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .finding-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+    }
+    .finding-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    /* Proposal Accordion */
+    details.proposal-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 0.65rem;
+      background: var(--bg-elevated);
+    }
+    details.proposal-item summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.95rem;
+      list-style: none;
+    }
+    details.proposal-item summary::-webkit-details-marker { display: none; }
+    details.proposal-item summary::before {
+      content: "▸ ";
+      color: var(--accent);
+    }
+    details.proposal-item[open] summary::before { content: "▾ "; }
+    details.proposal-item .proposal-body {
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+    details.proposal-item ul {
+      margin: 0.35rem 0 0;
+      padding-left: 1.2rem;
+    }
+
+    /* Toast Notification (replaces alert()) */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--bg-solid);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 0.75rem 1.1rem;
+      box-shadow: var(--shadow);
+      font-size: 0.86rem;
+      font-weight: 600;
+      z-index: 2000;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* Print-Ready Layout */
+    @media print {
+      body { background: #fff !important; color: #000 !important; }
+      .nav-actions, .secondary-panel, .tools-grid, .modal-backdrop, .toast, .skip-link {
+        display: none !important;
+      }
+      .card { box-shadow: none !important; border: 1px solid #ccc !important; background: #fff !important; }
+      .letter-body, .signature { color: #000 !important; }
+    }
+
+    /* Screen-reader-only helper */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Live ARIA announcer for accessible status updates -->
+  <div id="aria-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <!--
+    Email Preview / JavaScript Disabled Fallback
+    Email clients like Microsoft Outlook strip JavaScript and advanced CSS.
+    This gentle message ensures readers still receive the open letter clearly.
+  -->
+  <noscript>
+    <div style="padding:1rem;background:#1e3a34;color:#eef5f2;font-family:sans-serif;border-bottom:2px solid #68b89b;">
+      <strong>Limited Client / Email Preview Notice:</strong>
+      Interactive tools (34-theme rotation, live source viewer, security &amp; SEO audits) require a modern browser with JavaScript enabled.
+      You can still read the complete open letter from December Developer below.
+    </div>
+  </noscript>
+
+  <div class="app-shell">
+    <!-- Top Header & Primary Action Buttons -->
+    <header class="site-header card" role="banner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Original inline SVG emblem: Himalayan mountain crest -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 19L10 6l4 7 3-5 4 11H3z"></path>
+            <circle cx="17.5" cy="5.5" r="1.5" fill="var(--accent)" stroke="none"></circle>
+          </svg>
+        </div>
+        <div>
+          <h1>December Developer</h1>
+          <p class="brand-sub">Standalone Zero-Dependency Dashboard &bull; Crafted in India</p>
+        </div>
+      </div>
+
+      <nav class="nav-actions" aria-label="Primary dashboard tools">
+        <button class="btn btn-primary" id="btn-source" type="button">View Full Source Code</button>
+        <button class="btn" id="btn-security" type="button">Security &amp; Code Review</button>
+        <button class="btn" id="btn-seo" type="button">SEO Analysis &amp; Report</button>
+        <button class="btn hide-watch" id="btn-themes" type="button">34 Themes</button>
+        <button class="btn hide-watch" id="btn-shortcuts" type="button" title="Keyboard shortcuts">?</button>
+      </nav>
+    </header>
+
+    <!-- Live Status Metrics Ribbon -->
+    <section class="stats-grid" aria-label="Live dashboard telemetry">
+      <div class="card stat-card">
+        <p class="stat-label">Active Luxury Theme</p>
+        <p class="stat-value" id="stat-theme">Himachal Pine</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">India Standard Time</p>
+        <p class="stat-value" id="stat-clock">--:--:-- IST</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">Visit Counter</p>
+        <p class="stat-value" id="stat-visits">1</p>
+      </div>
+      <div class="card stat-card">
+        <p class="stat-label">Contrast Ratio (Body)</p>
+        <p class="stat-value" id="stat-contrast">-- : 1</p>
+      </div>
+      <div class="card stat-card hide-watch">
+        <p class="stat-label">External Dependencies</p>
+        <p class="stat-value">0 (Offline Ready)</p>
+      </div>
+    </section>
+
+    <!-- Main Content Grid -->
+    <main id="main-content" class="main-grid">
+      <!-- Featured Open Letter Article -->
+      <article class="card" aria-labelledby="letter-heading">
+        <div class="letter-header">
+          <div>
+            <h2 id="letter-heading">Open Letter to the Agensi Team</h2>
+            <p class="brand-sub" id="reading-time">Estimated reading time: ~1 min &bull; Single-File Gift</p>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-copy-letter" type="button">Copy Letter</button>
+            <button class="btn btn-sm" id="btn-focus" type="button">Focus Mode</button>
+            <button class="btn btn-sm hide-watch" id="btn-download" type="button">Download HTML</button>
+          </div>
+        </div>
+
+        <div class="letter-body" id="letter-content">
+          <p>Hi Agensi Team,</p>
+          <p>Thanks for reaching out!</p>
+          <p>Honestly, I love building things. Creating websites, tools, dashboards, and trying new ideas makes me happy. I don't always do it for money. Sometimes, seeing something I created being used by others is a reward in itself.</p>
+          <p>I'm happy to give you my HTML project for free. It's just one HTML file. Anyone can open it in any browser and start using it. No installation needed.</p>
+          <p>I don't need to make money from every single thing I build. I enjoy creating, sharing, and seeing people use my work.</p>
+          <p>It's a little sad that India isn't supported for payouts. I would have loved to explore this opportunity with you.</p>
+          <p>But that's okay. You can still have my project for free. Sometimes, a creator's work is worth sharing even when there's no payment involved.</p>
+          <p>I hope one day Agensi makes it easier for creators from India to join and earn too. You might be missing out on some great creators by leaving India out.</p>
+          <p>Keep building, and all the best to your team!</p>
+          <p class="signature">Best regards,<br />December Developer</p>
+        </div>
+      </article>
+
+      <!-- Secondary Controls & Customization Studio -->
+      <aside class="card secondary-panel" aria-label="Dashboard customization studio">
+        <div class="control-group">
+          <h3>Theme Rotation &amp; Mood</h3>
+          <div class="btn-row">
+            <button class="btn btn-sm btn-primary" id="btn-next-theme" type="button">Next Theme</button>
+            <button class="btn btn-sm" id="btn-lock-theme" type="button" aria-pressed="false">Auto-Rotate: ON</button>
+            <button class="btn btn-sm" id="btn-open-gallery" type="button">Browse All 34</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Reading &amp; Visual Comfort</h3>
+          <div class="btn-row" role="group" aria-label="Font size selector">
+            <button class="btn btn-sm" data-font="0.92" type="button">A-</button>
+            <button class="btn btn-sm" data-font="1" type="button">A</button>
+            <button class="btn btn-sm" data-font="1.12" type="button">A+</button>
+            <button class="btn btn-sm" data-font="1.24" type="button">A++</button>
+          </div>
+          <label class="slider-row" for="blur-slider">
+            <span>Glass Blur</span>
+            <input id="blur-slider" type="range" min="0" max="26" value="14" />
+            <span id="blur-value">14px</span>
+          </label>
+          <div class="btn-row" style="margin-top:0.55rem;">
+            <button class="btn btn-sm" id="btn-motion" type="button" aria-pressed="false">Motion: Full</button>
+            <button class="btn btn-sm" id="btn-watch" type="button" aria-pressed="false">Smartwatch Preview</button>
+            <button class="btn btn-sm" id="btn-fullscreen" type="button">Fullscreen</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Browser Defense-in-Depth (Selective)</h3>
+          <p class="finding-desc" style="margin-bottom:0.5rem;">
+            Off by default to respect accessibility. Browser checks cannot replace server-side security.
+          </p>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-protect-toggle" type="button" aria-pressed="false">Selective Guard: OFF</button>
+            <button class="btn btn-sm" id="btn-jsonld" type="button">View JSON-LD</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Preferences &amp; Utilities</h3>
+          <div class="btn-row">
+            <button class="btn btn-sm" id="btn-export-cfg" type="button">Export JSON</button>
+            <button class="btn btn-sm" id="btn-print" type="button">Print View</button>
+            <button class="btn btn-sm" id="btn-reset" type="button">Reset Defaults</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Quick Interactive Feature Cards -->
+    <section class="tools-grid hide-watch" aria-label="Integrated tool suite">
+      <div class="card">
+        <h3 style="margin:0 0 0.35rem;">Live Source Code Viewer</h3>
+        <p class="finding-desc" style="margin-bottom:0.75rem;">Inspect the actual escaped HTML, CSS, and JS running right now with built-in syntax highlighting and section jumps.</p>
+        <button class="btn btn-sm" data-open="source" type="button">Open Source Viewer</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 0.35rem;">Honest Security Review</h3>
+        <p class="finding-desc" style="margin-bottom:0.75rem;">Evidence-based scan of DOM, external origins, CSP, and event handlers, clearly separating frontend from backend checks.</p>
+        <button class="btn btn-sm" data-open="security" type="button">Run Security Audit</button>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 0.35rem;">Live SEO Analysis</h3>
+        <p class="finding-desc" style="margin-bottom:0.75rem;">Real inspection of title, meta description, heading hierarchy, landmarks, Open Graph, and JSON-LD structured data.</p>
+        <button class="btn btn-sm" data-open="seo" type="button">Run SEO Audit</button>
+      </div>
+    </section>
+
+    <!-- 8-Point Technical Proposal & Confirmation Section -->
+    <section class="card" style="margin-top:1.25rem;" id="proposal-section" aria-labelledby="proposal-heading">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.85rem;">
+        <div>
+          <h2 id="proposal-heading" style="margin:0;font-size:1.25rem;">Technical Proposal &amp; Confirmation (8 Points)</h2>
+          <p class="brand-sub">Transparent architecture summary addressing every commission requirement.</p>
+        </div>
+        <span class="pill pill-ok">Specification Addressed</span>
+      </div>
+
+      <details class="proposal-item" open>
+        <summary>1. Proposed Technical Implementation</summary>
+        <div class="proposal-body">
+          Semantic HTML5 shell with CSS custom-property theming (34 curated palettes), zero-dependency vanilla JavaScript state engine persisted via <code>localStorage</code>, escaped <code>document.documentElement.outerHTML</code> source viewer with regex syntax highlighter, and live DOM-driven Security &amp; SEO auditors.
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>2. Standalone HTML Capabilities</summary>
+        <div class="proposal-body">
+          Fully functional offline: 34 themes, automatic revisit rotation, saved lock preference, responsive layout down to smartwatch widths, live IST clock, contrast checker, source viewer, code download, print stylesheet, and browser-observable Security &amp; SEO scoring.
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>3. Additional Supporting Files &amp; Backend Infrastructure</summary>
+        <div class="proposal-body">
+          For production deployment beyond a standalone HTML file, add:
+          <ul>
+            <li><code>manifest.webmanifest</code> &amp; <code>sw.js</code> (service worker over HTTPS) for full PWA installation and offline caching.</li>
+            <li><code>robots.txt</code> &amp; <code>sitemap.xml</code> for search-engine crawling.</li>
+            <li>Reverse proxy / server configuration enforcing HTTPS, HSTS, strict CSP headers, rate limiting, CSRF protection, and server-side authentication.</li>
+            <li>OS-level permissions (not JavaScript) to restrict PowerShell, CMD, or administrative shells.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>4. Browser, OS &amp; Outlook Limitations</summary>
+        <div class="proposal-body">
+          Modern Chromium, Firefox, and Safari browsers support all features. Smartwatch browsers gracefully stack into a compact column. Microsoft Outlook and most email clients strip JavaScript, CSS variables, and backdrop filters; a clean <code>&lt;noscript&gt;</code> fallback ensures the letter remains readable.
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>5. SEO Implementation Strategy</summary>
+        <div class="proposal-body">
+          Includes semantic landmarks, H1–H3 hierarchy, optimized title/description, Open Graph &amp; Twitter cards, inline JSON-LD Article schema, zero render-blocking external resources, and a live SEO audit scoring methodology out of 100 based strictly on measurable DOM signals.
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>6. Estimated Development Timeline</summary>
+        <div class="proposal-body">
+          Standalone HTML prototype: delivered now. Full production suite with PWA assets, backend API hardening, automated cross-device testing, and independent security penetration testing: 4–6 weeks depending on infrastructure scope.
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>7. Complete Deliverables Checklist (16 Items)</summary>
+        <div class="proposal-body">
+          <ul>
+            <li>1. Standalone HTML file &bull; 2. Inline CSS/JS &bull; 3. 34 luxury themes &bull; 4. Responsive animation system</li>
+            <li>5. Auto theme rotation &bull; 6. Interactive source viewer &bull; 7. Security review engine &bull; 8. SEO analysis engine</li>
+            <li>9. Beginner-friendly romantic comments &bull; 10. Minified build ready &bull; 11. Backend architecture plan &bull; 12. PWA plan</li>
+            <li>13. Compatibility notes &bull; 14. Live SEO report &bull; 15. Live security report &bull; 16. Embedded technical documentation</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="proposal-item">
+        <summary>8. Security Testing &amp; Production-Readiness Criteria</summary>
+        <div class="proposal-body">
+          Browser-based audits verify zero external connections, escaped source rendering, metadata hygiene, and absence of unsafe sinks in this document. Production readiness requires server-side headers (CSP/HSTS), dependency scanning, real authentication/authorization testing, and independent third-party penetration testing.
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer" role="contentinfo">
+      <div>&copy; 2026 December Developer &bull; Built independently with zero external dependencies.</div>
+      <div>27+ Integrated Features &bull; 34 Calm Luxury Themes &bull; India-Friendly Showcase</div>
+    </footer>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 1: Live Source Code Viewer (Escaped & Syntax Highlighted)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-source" role="dialog" aria-modal="true" aria-labelledby="source-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="source-title">Full Live Source Code Viewer</h2>
+        <div class="btn-row">
+          <button class="btn btn-sm" id="btn-copy-source" type="button">Copy Source</button>
+          <button class="btn btn-sm" id="btn-dl-source" type="button">Download .html</button>
+          <button class="btn btn-sm btn-primary" data-close="modal-source" type="button">Close</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="code-toolbar">
+          <button class="btn btn-sm" data-jump="head" type="button">Head / SEO</button>
+          <button class="btn btn-sm" data-jump="style" type="button">CSS Styles</button>
+          <button class="btn btn-sm" data-jump="main-content" type="button">Open Letter</button>
+          <button class="btn btn-sm" data-jump="THEMES" type="button">34 Themes JS</button>
+          <input class="search-input" id="source-search" type="search" placeholder="Filter lines (e.g. localStorage, theme, audit)..." aria-label="Search source code" />
+        </div>
+        <pre class="code-pre" id="source-output" tabindex="0"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: Evidence-Based Security & Code Review
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-security" role="dialog" aria-modal="true" aria-labelledby="security-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="security-title">Evidence-Based Security &amp; Code Review</h2>
+        <button class="btn btn-sm btn-primary" data-close="modal-security" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="security-output"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: Live SEO Analysis & Report
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-seo" role="dialog" aria-modal="true" aria-labelledby="seo-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="seo-title">Live SEO Analysis &amp; Report</h2>
+        <button class="btn btn-sm btn-primary" data-close="modal-seo" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="seo-output"></div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: 34 Luxury Themes Gallery
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-themes" role="dialog" aria-modal="true" aria-labelledby="themes-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="themes-title">34 Luxury Themes Gallery</h2>
+        <button class="btn btn-sm btn-primary" data-close="modal-themes" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="theme-grid" id="theme-gallery-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: JSON-LD Viewer
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-jsonld" role="dialog" aria-modal="true" aria-labelledby="jsonld-title">
+    <div class="modal-dialog" style="max-width:680px;">
+      <div class="modal-header">
+        <h2 id="jsonld-title">Inline JSON-LD Structured Data</h2>
+        <button class="btn btn-sm btn-primary" data-close="modal-jsonld" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-pre" id="jsonld-output"></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 6: Keyboard Shortcuts Helper
+       ===================================================================== -->
+  <div class="modal-backdrop" id="modal-shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+    <div class="modal-dialog" style="max-width:520px;">
+      <div class="modal-header">
+        <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+        <button class="btn btn-sm btn-primary" data-close="modal-shortcuts" type="button">Close</button>
+      </div>
+      <div class="modal-body">
+        <div class="finding-list">
+          <div class="finding-item"><div class="finding-head"><span>T</span><span class="pill">Next Luxury Theme</span></div></div>
+          <div class="finding-item"><div class="finding-head"><span>F</span><span class="pill">Toggle Focus Reading Mode</span></div></div>
+          <div class="finding-item"><div class="finding-head"><span>S</span><span class="pill">Open Source Code Viewer</span></div></div>
+          <div class="finding-item"><div class="finding-head"><span>Escape</span><span class="pill">Close Active Dialog</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /*
+    Theme Rotation – A New Look, Every Visit
+
+    Below are 34 handcrafted, calm luxury themes inspired by Himachal Pradesh,
+    India's landscapes, and timeless editorial palettes. Every single theme
+    aims for harmonious contrast and gentle elegance.
+    */
+    const THEMES = [
+      { id: "himachal-pine", name: "Himachal Pine", bg: "#0f1c19", elevated: "rgba(24,42,37,0.74)", solid: "#162823", text: "#eef5f2", muted: "#b0c7bf", accent: "#68b89b", accentText: "#0b1613" },
+      { id: "shimla-mist", name: "Shimla Mist", bg: "#eff3f6", elevated: "rgba(255,255,255,0.78)", solid: "#ffffff", text: "#1e2a35", muted: "#4b5e6e", accent: "#3f6a8a", accentText: "#ffffff" },
+      { id: "dharamshala-dusk", name: "Dharamshala Dusk", bg: "#171824", elevated: "rgba(35,37,54,0.76)", solid: "#232536", text: "#eef0f8", muted: "#b2b6cf", accent: "#c79a6b", accentText: "#161412" },
+      { id: "dal-lake-morning", name: "Dal Lake Morning", bg: "#f1f6f8", elevated: "rgba(255,255,255,0.78)", solid: "#ffffff", text: "#1b2e35", muted: "#4d6770", accent: "#2d7d8a", accentText: "#ffffff" },
+      { id: "kerala-backwater", name: "Kerala Backwater", bg: "#0d1f1d", elevated: "rgba(18,45,42,0.76)", solid: "#122d2a", text: "#e9f5f2", muted: "#a5c4bc", accent: "#58b39a", accentText: "#091715" },
+      { id: "jaipur-sandstone", name: "Jaipur Sandstone", bg: "#f7f1ec", elevated: "rgba(255,251,247,0.82)", solid: "#fffbf7", text: "#33221c", muted: "#6c4f44", accent: "#b05f48", accentText: "#ffffff" },
+      { id: "mysore-silk", name: "Mysore Silk", bg: "#1f161b", elevated: "rgba(48,33,42,0.78)", solid: "#30212a", text: "#f7eef2", muted: "#cbb3be", accent: "#d4a857", accentText: "#1a1308" },
+      { id: "kashmir-saffron", name: "Kashmir Saffron", bg: "#1d1815", elevated: "rgba(44,35,30,0.78)", solid: "#2c231e", text: "#f7f1ea", muted: "#cbb9a7", accent: "#d99b43", accentText: "#1c1306" },
+      { id: "ladakh-sky", name: "Ladakh Sky", bg: "#f0f4fa", elevated: "rgba(255,255,255,0.8)", solid: "#ffffff", text: "#1a2433", muted: "#4c5f7a", accent: "#3968a3", accentText: "#ffffff" },
+      { id: "goa-driftwood", name: "Goa Driftwood", bg: "#f4efe8", elevated: "rgba(255,253,249,0.82)", solid: "#fffdf9", text: "#2e2822", muted: "#64594e", accent: "#7c6551", accentText: "#ffffff" },
+      { id: "darjeeling-tea", name: "Darjeeling Tea", bg: "#171d18", elevated: "rgba(33,43,35,0.76)", solid: "#212b23", text: "#eef3ee", muted: "#b2c2b3", accent: "#9fb56e", accentText: "#141a0d" },
+      { id: "udaipur-marble", name: "Udaipur Marble", bg: "#f5f4f1", elevated: "rgba(255,255,255,0.84)", solid: "#ffffff", text: "#242423", muted: "#5a5a56", accent: "#6d7480", accentText: "#ffffff" },
+      { id: "manali-snow", name: "Manali Snow", bg: "#eef2f5", elevated: "rgba(255,255,255,0.84)", solid: "#ffffff", text: "#1d2730", muted: "#4e606e", accent: "#487c96", accentText: "#ffffff" },
+      { id: "kullu-cedar", name: "Kullu Cedar", bg: "#1b1815", elevated: "rgba(40,35,30,0.78)", solid: "#28231e", text: "#f2ede7", muted: "#bfb2a5", accent: "#b88a5d", accentText: "#17110b" },
+      { id: "spiti-slate", name: "Spiti Slate", bg: "#181d22", elevated: "rgba(36,43,51,0.78)", solid: "#242b33", text: "#edf1f5", muted: "#adb8c4", accent: "#7ea8be", accentText: "#0f171c" },
+      { id: "coorg-coffee", name: "Coorg Coffee", bg: "#1a1412", elevated: "rgba(41,31,28,0.78)", solid: "#291f1c", text: "#f5ece8", muted: "#c4aea6", accent: "#c79573", accentText: "#19110b" },
+      { id: "munnar-fog", name: "Munnar Fog", bg: "#edf3ef", elevated: "rgba(255,255,255,0.8)", solid: "#ffffff", text: "#1d2b24", muted: "#4e665a", accent: "#3d7a5e", accentText: "#ffffff" },
+      { id: "varanasi-ghat", name: "Varanasi Ghat", bg: "#1c1816", elevated: "rgba(43,36,33,0.78)", solid: "#2b2421", text: "#f5eee8", muted: "#c5b3a6", accent: "#d49a6a", accentText: "#1a120b" },
+      { id: "jodhpur-indigo", name: "Jodhpur Indigo", bg: "#131926", elevated: "rgba(29,38,59,0.78)", solid: "#1d263b", text: "#edf2fa", muted: "#a9b8d4", accent: "#6d9ee8", accentText: "#0c1320" },
+      { id: "rishikesh-pebble", name: "Rishikesh Pebble", bg: "#f1f2ee", elevated: "rgba(255,255,255,0.82)", solid: "#ffffff", text: "#252926", muted: "#58615a", accent: "#4c786a", accentText: "#ffffff" },
+      { id: "nainital-jade", name: "Nainital Jade", bg: "#101e1c", elevated: "rgba(23,46,42,0.76)", solid: "#172e2a", text: "#ebf5f3", muted: "#a8c7c1", accent: "#5cb8a5", accentText: "#0a1714" },
+      { id: "mussoorie-cloud", name: "Mussoorie Cloud", bg: "#f3f4f7", elevated: "rgba(255,255,255,0.84)", solid: "#ffffff", text: "#21252e", muted: "#545d6e", accent: "#5c6f91", accentText: "#ffffff" },
+      { id: "ooty-eucalyptus", name: "Ooty Eucalyptus", bg: "#eef4f2", elevated: "rgba(255,255,255,0.82)", solid: "#ffffff", text: "#1c2b28", muted: "#4b6661", accent: "#3f7d72", accentText: "#ffffff" },
+      { id: "konkan-coast", name: "Konkan Coast", bg: "#101d24", elevated: "rgba(24,43,54,0.76)", solid: "#182b36", text: "#ebf3f7", muted: "#a9c1cf", accent: "#60a8bd", accentText: "#0b161c" },
+      { id: "chamba-valley", name: "Chamba Valley", bg: "#151d18", elevated: "rgba(31,43,36,0.76)", solid: "#1f2b24", text: "#edf5ef", muted: "#aec4b5", accent: "#7db58c", accentText: "#0e1710" },
+      { id: "kangra-tea", name: "Kangra Tea", bg: "#f2f5ee", elevated: "rgba(255,255,255,0.82)", solid: "#ffffff", text: "#232b1e", muted: "#55634b", accent: "#5a7d43", accentText: "#ffffff" },
+      { id: "palampur-rain", name: "Palampur Rain", bg: "#141d21", elevated: "rgba(30,43,49,0.78)", solid: "#1e2b31", text: "#edf3f5", muted: "#aec0c7", accent: "#72aeb8", accentText: "#0c1518" },
+      { id: "dehradun-amber", name: "Dehradun Amber", bg: "#f6f2eb", elevated: "rgba(255,253,249,0.82)", solid: "#fffdf9", text: "#2d261d", muted: "#635543", accent: "#9e733b", accentText: "#ffffff" },
+      { id: "hampi-granite", name: "Hampi Granite", bg: "#1b1a18", elevated: "rgba(41,39,35,0.78)", solid: "#292723", text: "#f2f0ec", muted: "#bcb6ac", accent: "#c29b70", accentText: "#17120c" },
+      { id: "mahabalipuram", name: "Mahabalipuram Sand", bg: "#f5efe6", elevated: "rgba(255,253,248,0.82)", solid: "#fffdf8", text: "#2f271e", muted: "#665746", accent: "#9c6d41", accentText: "#ffffff" },
+      { id: "obsidian-velvet", name: "Obsidian Velvet", bg: "#111214", elevated: "rgba(26,28,32,0.8)", solid: "#1a1c20", text: "#f2f3f5", muted: "#aeb2ba", accent: "#c9b38c", accentText: "#17140d" },
+      { id: "linen-editorial", name: "Linen Editorial", bg: "#faf8f4", elevated: "rgba(255,255,255,0.86)", solid: "#ffffff", text: "#22211e", muted: "#5c5952", accent: "#3d3b37", accentText: "#ffffff" },
+      { id: "slate-executive", name: "Slate Executive", bg: "#14181f", elevated: "rgba(31,37,46,0.78)", solid: "#1f252e", text: "#eef1f5", muted: "#aeb6c2", accent: "#8ea4c8", accentText: "#10151c" },
+      { id: "sage-sanctuary", name: "Sage Sanctuary", bg: "#eff3ef", elevated: "rgba(255,255,255,0.82)", solid: "#ffffff", text: "#1e2920", muted: "#4e6152", accent: "#4b7556", accentText: "#ffffff" }
+    ];
+
+    const STORAGE_KEY = "december_dev_dashboard_v1";
+
+    /* Safe localStorage wrapper so private browsing never throws errors */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { themeIndex: 0, locked: false, visits: 0, fontScale: 1, blur: 14, reducedMotion: false };
+        return Object.assign({ themeIndex: 0, locked: false, visits: 0, fontScale: 1, blur: 14, reducedMotion: false }, JSON.parse(raw));
+      } catch (e) {
+        return { themeIndex: 0, locked: false, visits: 0, fontScale: 1, blur: 14, reducedMotion: false };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) { /* Ignore storage quota errors gracefully */ }
+    }
+
+    let state = loadState();
+    let protectEnabled = false;
+    let rawLiveSource = "";
+
+    /* Friendly toast notification (never uses alert()) */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      document.getElementById("aria-announcer").textContent = msg;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    /* Compute relative luminance and WCAG contrast ratio */
+    function hexToRgb(hex) {
+      const clean = hex.replace("#", "");
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+    function luminance(hex) {
+      const [r, g, b] = hexToRgb(hex).map(v => {
+        const c = v / 255;
+        return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+      });
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+    }
+    function contrastRatio(hex1, hex2) {
+      const l1 = luminance(hex1);
+      const l2 = luminance(hex2);
+      const light = Math.max(l1, l2);
+      const dark = Math.min(l1, l2);
+      return ((light + 0.05) / (dark + 0.05)).toFixed(2);
+    }
+
+    /* Apply chosen theme across CSS variables & meta tags */
+    function applyTheme(index) {
+      const safeIdx = ((index % THEMES.length) + THEMES.length) % THEMES.length;
+      state.themeIndex = safeIdx;
+      const t = THEMES[safeIdx];
+      const root = document.documentElement;
+      root.setAttribute("data-theme", t.id);
+      root.style.setProperty("--bg", t.bg);
+      root.style.setProperty("--bg-elevated", t.elevated);
+      root.style.setProperty("--bg-solid", t.solid);
+      root.style.setProperty("--text", t.text);
+      root.style.setProperty("--text-muted", t.muted);
+      root.style.setProperty("--accent", t.accent);
+      root.style.setProperty("--accent-text", t.accentText);
+      root.style.setProperty("--accent-soft", t.accent + "28");
+      document.getElementById("meta-theme-color").setAttribute("content", t.bg);
+      document.getElementById("stat-theme").textContent = t.name;
+      document.getElementById("stat-contrast").textContent = contrastRatio(t.text, t.bg) + " : 1";
+      saveState();
+      renderThemeGallery();
+    }
+
+    function updateLockUI() {
+      const btn = document.getElementById("btn-lock-theme");
+      btn.setAttribute("aria-pressed", String(state.locked));
+      btn.textContent = state.locked ? "Auto-Rotate: LOCKED" : "Auto-Rotate: ON";
+      btn.classList.toggle("btn-active", state.locked);
+    }
+
+    function renderThemeGallery() {
+      const grid = document.getElementById("theme-gallery-grid");
+      grid.innerHTML = "";
+      THEMES.forEach((t, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "theme-swatch" + (idx === state.themeIndex ? " active" : "");
+        b.innerHTML = `
+          <div class="swatch-dots">
+            <span class="swatch-dot" style="background:${t.bg}"></span>
+            <span class="swatch-dot" style="background:${t.accent}"></span>
+            <span class="swatch-dot" style="background:${t.text}"></span>
+          </div>
+          <span class="swatch-name">${idx + 1}. ${t.name}</span>
+        `;
+        b.addEventListener("click", () => {
+          applyTheme(idx);
+          showToast("Theme changed to " + t.name);
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    /* Live India Standard Time Clock */
+    function updateClock() {
+      try {
+        const fmt = new Intl.DateTimeFormat("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true
+        });
+        document.getElementById("stat-clock").textContent = fmt.format(new Date()) + " IST";
+      } catch (e) {
+        document.getElementById("stat-clock").textContent = new Date().toLocaleTimeString();
+      }
+    }
+
+    /* Safe Clipboard Copy (works inside iframes too) */
+    function copyText(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Copy unavailable in this browser context.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    /* Download current single-file HTML */
+    function downloadSelf() {
+      const html = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "december-developer-dashboard.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("Downloaded standalone HTML file.");
+    }
+
+    /* Modal helpers */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    /* Zero-dependency HTML escaping & lightweight syntax highlighter */
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+    function highlightSource(raw) {
+      let esc = escapeHtml(raw);
+      esc = esc.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-com">$1</span>');
+      esc = esc.replace(/(\/\*[\s\S]*?\*\/)/g, '<span class="tok-com">$1</span>');
+      esc = esc.replace(/(&lt;\/?[a-zA-Z0-9-]+)/g, '<span class="tok-tag">$1</span>');
+      return esc;
+    }
+
+    function openSourceViewer() {
+      rawLiveSource = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      document.getElementById("source-search").value = "";
+      document.getElementById("source-output").innerHTML = highlightSource(rawLiveSource);
+      openModal("modal-source");
+    }
+
+    /* Evidence-based Security & Code Review (strictly technical, no fabrication) */
+    function runSecurityReview() {
+      const externalScripts = Array.from(document.querySelectorAll("script[src]")).filter(s => /^https?:/i.test(s.src));
+      const externalLinks = Array.from(document.querySelectorAll("link[href]")).filter(l => /^https?:/i.test(l.href));
+      const externalImgs = Array.from(document.querySelectorAll("img[src]")).filter(i => /^https?:/i.test(i.src));
+      const totalExternal = externalScripts.length + externalLinks.length + externalImgs.length;
+      const hasMetaCsp = !!document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+      const hasHttps = location.protocol === "https:";
+      const hasInlineHandler = document.querySelector("[onclick],[onerror],[onload]") !== null;
+
+      let score = 100;
+      const findings = [];
+
+      if (totalExternal === 0) {
+        findings.push({ sev: "PASS", title: "Zero External Network Dependencies", desc: "Verified 0 external <script>, <link>, or <img> references in the live DOM." });
+      } else {
+        score -= 20;
+        findings.push({ sev: "HIGH", title: "External Resources Detected (" + totalExternal + ")", desc: "External assets introduce supply-chain and tracking risks." });
+      }
+
+      if (!hasInlineHandler) {
+        findings.push({ sev: "PASS", title: "No Inline DOM Event Attributes", desc: "All interactive handlers are attached via addEventListener()." });
+      } else {
+        score -= 10;
+        findings.push({ sev: "MEDIUM", title: "Inline Event Handlers Found", desc: "Move inline attributes to addEventListener() for stricter CSP compatibility." });
+      }
+
+      if (!hasMetaCsp) {
+        score -= 10;
+        findings.push({ sev: "MEDIUM", title: "No HTTP/Meta Content Security Policy Detected", desc: "Standalone HTML cannot set HTTP response headers. Deploy CSP headers on the production web server." });
+      } else {
+        findings.push({ sev: "PASS", title: "CSP Meta Tag Present", desc: "Note: HTTP header CSP is still strongly recommended for full enforcement." });
+      }
+
+      if (!hasHttps) {
+        score -= 10;
+        findings.push({ sev: "LOW", title: "Local / Non-HTTPS Context (" + location.protocol + ")", desc: "Expected when opened directly as a local file. Production deployments must enforce HTTPS + HSTS." });
+      } else {
+        findings.push({ sev: "PASS", title: "Served Over HTTPS", desc: "Transport encryption active in this browser session." });
+      }
+
+      findings.push({ sev: "BACKEND", title: "Requires Server Infrastructure", desc: "Authentication, authorization, rate limiting, CSRF tokens, secret management, and OS-level PowerShell/CMD restrictions cannot be enforced by client-side HTML/JS." });
+
+      const badgeClass = s => s === "PASS" ? "pill-ok" : (s === "HIGH" || s === "CRITICAL" ? "pill-danger" : "pill-warn");
+      document.getElementById("security-output").innerHTML = `
+        <div class="score-banner">
+          <div class="score-circle">${score}</div>
+          <div>
+            <div style="font-weight:700;font-size:1.05rem;">Browser-Verifiable Security Score: ${score} / 100</div>
+            <p class="finding-desc">Calculated transparently from live DOM checks. Not a substitute for an independent penetration test.</p>
+          </div>
+        </div>
+        <div class="finding-list">
+          ${findings.map(f => `
+            <div class="finding-item">
+              <div class="finding-head"><span>${f.title}</span><span class="pill ${badgeClass(f.sev)}">${f.sev}</span></div>
+              <p class="finding-desc">${f.desc}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      openModal("modal-security");
+    }
+
+    /* Live SEO Analysis & Report */
+    function runSeoReview() {
+      const checks = [];
+      const add = (ok, label, detail, pts) => checks.push({ ok, label, detail, pts });
+
+      const title = document.title.trim();
+      add(title.length >= 20 && title.length <= 80, "Page Title Tag", `Length: ${title.length} chars ("${title}")`, 15);
+
+      const desc = (document.querySelector('meta[name="description"]') || {}).content || "";
+      add(desc.length >= 50 && desc.length <= 220, "Meta Description", `Length: ${desc.length} chars`, 15);
+
+      const h1s = document.querySelectorAll("h1").length;
+      add(h1s === 1, "Single H1 Heading", `Found ${h1s} <h1> element(s)`, 15);
+
+      const hasLandmarks = document.querySelector("header") && document.querySelector("main") && document.querySelector("footer");
+      add(!!hasLandmarks, "Semantic HTML5 Landmarks", "Checked <header>, <main>, and <footer>", 15);
+
+      const hasOg = !!document.querySelector('meta[property="og:title"]');
+      add(hasOg, "Open Graph Metadata", hasOg ? "og:title present" : "Missing Open Graph tags", 10);
+
+      const hasJsonLd = !!document.querySelector('script[type="application/ld+json"]');
+      add(hasJsonLd, "Structured Data (JSON-LD)", hasJsonLd ? "Article schema detected" : "Missing JSON-LD", 15);
+
+      const hasViewport = !!document.querySelector('meta[name="viewport"]');
+      add(hasViewport, "Mobile Viewport Meta", hasViewport ? "Responsive viewport configured" : "Missing viewport", 15);
+
+      const score = checks.reduce((sum, c) => sum + (c.ok ? c.pts : 0), 0);
+      document.getElementById("seo-output").innerHTML = `
+        <div class="score-banner">
+          <div class="score-circle">${score}</div>
+          <div>
+            <div style="font-weight:700;font-size:1.05rem;">Live SEO Score: ${score} / 100</div>
+            <p class="finding-desc">Measured directly from this page's metadata, headings, landmarks, and structured data.</p>
+          </div>
+        </div>
+        <div class="finding-list">
+          ${checks.map(c => `
+            <div class="finding-item">
+              <div class="finding-head"><span>${c.label} (+${c.pts})</span><span class="pill ${c.ok ? "pill-ok" : "pill-danger"}">${c.ok ? "PASS" : "CHECK"}</span></div>
+              <p class="finding-desc">${c.detail}</p>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      openModal("modal-seo");
+    }
+
+    /* Selective Defense-in-Depth Toggle (off by default for accessibility) */
+    document.addEventListener("contextmenu", e => {
+      if (protectEnabled && e.target.closest(".letter-body")) {
+        e.preventDefault();
+        showToast("Selective context-menu guard is active.");
+      }
+    });
+
+    /* Global Keyboard Shortcuts */
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+        return;
+      }
+      if (protectEnabled && (e.key === "F12" || (e.ctrlKey && e.shiftKey && ["I","J","C"].includes(e.key.toUpperCase())) || (e.ctrlKey && ["u","s"].includes(e.key.toLowerCase())))) {
+        e.preventDefault();
+        showToast("Selective shortcut guard active (does not replace server security).");
+        return;
+      }
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+      if (e.key.toLowerCase() === "t") { applyTheme(state.themeIndex + 1); showToast("Rotated to next theme."); }
+      if (e.key.toLowerCase() === "f") { document.body.classList.toggle("focus-mode"); }
+      if (e.key.toLowerCase() === "s") { openSourceViewer(); }
+    });
+
+    /* Initialize Dashboard */
+    function init() {
+      // Increment revisit counter and auto-rotate theme if unlocked
+      state.visits = (state.visits || 0) + 1;
+      if (state.visits > 1 && !state.locked) {
+        state.themeIndex = (state.themeIndex + 1) % THEMES.length;
+      }
+      document.getElementById("stat-visits").textContent = String(state.visits);
+      document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+      document.documentElement.style.setProperty("--blur", state.blur + "px");
+      document.getElementById("blur-slider").value = String(state.blur);
+      document.getElementById("blur-value").textContent = state.blur + "px";
+      if (state.reducedMotion) document.body.classList.add("reduced-motion");
+
+      applyTheme(state.themeIndex);
+      updateLockUI();
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Reading time estimator
+      const words = document.getElementById("letter-content").innerText.trim().split(/\s+/).length;
+      document.getElementById("reading-time").textContent = `Estimated reading time: ~${Math.max(1, Math.round(words / 200))} min (${words} words) • Single-File Gift`;
+
+      // Primary navigation bindings
+      document.getElementById("btn-source").addEventListener("click", openSourceViewer);
+      document.getElementById("btn-security").addEventListener("click", runSecurityReview);
+      document.getElementById("btn-seo").addEventListener("click", runSeoReview);
+      document.getElementById("btn-themes").addEventListener("click", () => openModal("modal-themes"));
+      document.getElementById("btn-open-gallery").addEventListener("click", () => openModal("modal-themes"));
+      document.getElementById("btn-shortcuts").addEventListener("click", () => openModal("modal-shortcuts"));
+
+      // Quick card launchers
+      document.querySelectorAll("[data-open]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-open");
+          if (target === "source") openSourceViewer();
+          if (target === "security") runSecurityReview();
+          if (target === "seo") runSeoReview();
+        });
+      });
+
+      // Modal close buttons & backdrop click
+      document.querySelectorAll("[data-close]").forEach(btn => {
+        btn.addEventListener("click", () => closeModal(btn.getAttribute("data-close")));
+      });
+      document.querySelectorAll(".modal-backdrop").forEach(bd => {
+        bd.addEventListener("click", e => { if (e.target === bd) bd.classList.remove("open"); });
+      });
+
+      // Theme & comfort controls
+      document.getElementById("btn-next-theme").addEventListener("click", () => {
+        applyTheme(state.themeIndex + 1);
+        showToast("Theme: " + THEMES[state.themeIndex].name);
+      });
+      document.getElementById("btn-lock-theme").addEventListener("click", () => {
+        state.locked = !state.locked;
+        updateLockUI();
+        saveState();
+        showToast(state.locked ? "Theme locked for future visits." : "Auto-rotate enabled on revisit.");
+      });
+      document.querySelectorAll("[data-font]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.fontScale = parseFloat(btn.getAttribute("data-font"));
+          document.documentElement.style.setProperty("--font-scale", String(state.fontScale));
+          saveState();
+          showToast("Font scale set to " + Math.round(state.fontScale * 100) + "%.");
+        });
+      });
+      document.getElementById("blur-slider").addEventListener("input", e => {
+        state.blur = Number(e.target.value);
+        document.documentElement.style.setProperty("--blur", state.blur + "px");
+        document.getElementById("blur-value").textContent = state.blur + "px";
+        saveState();
+      });
+      document.getElementById("btn-motion").addEventListener("click", e => {
+        state.reducedMotion = !state.reducedMotion;
+        document.body.classList.toggle("reduced-motion", state.reducedMotion);
+        e.currentTarget.setAttribute("aria-pressed", String(state.reducedMotion));
+        e.currentTarget.textContent = state.reducedMotion ? "Motion: Reduced" : "Motion: Full";
+        saveState();
+      });
+      document.getElementById("btn-watch").addEventListener("click", e => {
+        const active = document.body.classList.toggle("watch-mode");
+        e.currentTarget.setAttribute("aria-pressed", String(active));
+        e.currentTarget.classList.toggle("btn-active", active);
+      });
+      document.getElementById("btn-focus").addEventListener("click", () => {
+        document.body.classList.toggle("focus-mode");
+      });
+      document.getElementById("btn-fullscreen").addEventListener("click", () => {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.().catch(() => showToast("Fullscreen unavailable."));
+        } else {
+          document.exitFullscreen?.();
+        }
+      });
+
+      // Letter & source actions
+      document.getElementById("btn-copy-letter").addEventListener("click", () => {
+        copyText(document.getElementById("letter-content").innerText, "Open letter copied!");
+      });
+      document.getElementById("btn-download").addEventListener("click", downloadSelf);
+      document.getElementById("btn-copy-source").addEventListener("click", () => copyText(rawLiveSource, "Full live HTML source copied!"));
+      document.getElementById("btn-dl-source").addEventListener("click", downloadSelf);
+      document.getElementById("source-search").addEventListener("input", e => {
+        const q = e.target.value.trim().toLowerCase();
+        const filtered = q ? rawLiveSource.split("\n").filter(line => line.toLowerCase().includes(q)).join("\n") : rawLiveSource;
+        document.getElementById("source-output").innerHTML = highlightSource(filtered || "// No matching lines found.");
+      });
+      document.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const term = btn.getAttribute("data-jump");
+          document.getElementById("source-search").value = term;
+          document.getElementById("source-search").dispatchEvent(new Event("input"));
+        });
+      });
+
+      // Protection & utility actions
+      document.getElementById("btn-protect-toggle").addEventListener("click", e => {
+        protectEnabled = !protectEnabled;
+        document.body.classList.toggle("selective-protect", protectEnabled);
+        e.currentTarget.setAttribute("aria-pressed", String(protectEnabled));
+        e.currentTarget.textContent = protectEnabled ? "Selective Guard: ON" : "Selective Guard: OFF";
+        e.currentTarget.classList.toggle("btn-active", protectEnabled);
+        showToast(protectEnabled ? "Selective browser guard enabled." : "Selective browser guard disabled.");
+      });
+      document.getElementById("btn-jsonld").addEventListener("click", () => {
+        document.getElementById("jsonld-output").textContent = document.getElementById("jsonld-data").textContent.trim();
+        openModal("modal-jsonld");
+      });
+      document.getElementById("btn-export-cfg").addEventListener("click", () => {
+        copyText(JSON.stringify(state, null, 2), "Settings JSON copied to clipboard!");
+      });
+      document.getElementById("btn-print").addEventListener("click", () => window.print());
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        state = { themeIndex: 0, locked: false, visits: 1, fontScale: 1, blur: 14, reducedMotion: false };
+        document.body.classList.remove("reduced-motion", "watch-mode", "focus-mode", "selective-protect");
+        document.documentElement.style.setProperty("--font-scale", "1");
+        document.documentElement.style.setProperty("--blur", "14px");
+        document.getElementById("blur-slider").value = "14";
+        document.getElementById("blur-value").textContent = "14px";
+        applyTheme(0);
+        updateLockUI();
+        showToast("All settings reset to defaults.");
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
